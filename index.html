@@ -11,19 +11,27 @@
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png"/>
 <link rel="manifest" href="assets/icons/site.webmanifest"/>
 <meta name="theme-color" content="#0B0D10"/>
+
+<!-- ===== OPEN GRAPH (WhatsApp lee esto del servidor, NO del JS) ===== -->
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Grupo Aliado"/>
 <meta property="og:title" id="ogTitle" content="Grupo Aliado | Inmobiliaria, Financiera y Jurídica en Cali y el Valle del Cauca"/>
 <meta property="og:description" id="ogDesc" content="Portafolio de inmuebles en venta y arriendo en Cali, Jamundí y el Valle. Calculadoras de crédito y gastos notariales. Colombianos en el exterior. Actualizado en vivo."/>
-<meta property="og:image" id="ogImage" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg"/>
+<meta property="og:image" id="ogImage" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg?v=3"/>
+<meta property="og:image:secure_url" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg?v=3"/>
+<meta property="og:image:type" content="image/jpeg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="Grupo Aliado - Servicios Financieros e Inmobiliarios"/>
 <meta property="og:url" content="https://grupo-aliado-delta.vercel.app/"/>
 <meta property="og:locale" content="es_CO"/>
+
+<!-- ===== TWITTER / X ===== -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Grupo Aliado | Inmobiliaria, Financiera y Jurídica en Cali"/>
-<meta name="twitter:image" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg"/>
+<meta name="twitter:description" content="Portafolio de inmuebles en venta y arriendo en Cali, Jamundí y el Valle. Calculadoras de crédito y gastos notariales."/>
+<meta name="twitter:image" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg?v=3"/>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -509,6 +517,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
 <script>
 const RATE=4050, WA="573016592388";
 const SMMLV=1750905, LIM_VIS=150*SMMLV, LIM_VIP=200*SMMLV;
+const OG_BASE="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg?v=3";
 
 /* Helpers */
 function maskMoney(el){let v=el.value.replace(/\D/g,'');el.value=v?Number(v).toLocaleString('es-CO'):'';}
@@ -566,7 +575,7 @@ let currentId=null,lbIndex=0,lbImages=[];
 function openModal(id){const p=PROPERTIES.find(x=>x.id===id);if(!p)return;currentId=id;lbImages=p.imgs;const total=p.priceCOP;const m2=total&&p.area?Math.round(total/p.area):0;document.getElementById('modalBody').innerHTML=`<div class="relative">${p.yt?`<div class="w-full h-72 md:h-96"><iframe src="https://www.youtube.com/embed/${p.yt}?rel=0&modestbranding=1" class="w-full h-full" style="border:0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:`<img src="${p.imgs[0]}" class="w-full h-72 md:h-96 object-cover"/>`}<span class="absolute bottom-4 left-4 chip bg-obsidian/80 text-champagne">Recorrido en video</span></div><div class="p-8 md:p-12"><div class="flex flex-wrap gap-2 mb-4">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip text-champagne/70">${p.code}</span><span class="chip text-champagne/70">Estrato ${p.estrato}</span></div><h2 class="serif text-4xl mb-2">${p.title}</h2><p class="text-ivory/60 mb-8">${p.sector}</p><div class="mosaic mb-8">${p.imgs.slice(0,5).map((im,i)=>`<img src="${im}" onclick="openLB(${i})" loading="lazy" alt="" onerror="this.outerHTML='<div class=\\'ph\\'>Foto ${i+1}</div>'"/>`).join('')}</div><div class="grid md:grid-cols-4 gap-4 mb-10"><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Valor de venta</p><p class="serif text-2xl val">${total?price(total):'A definir'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Precio / m²</p><p class="serif text-2xl val">${m2?price(m2):'—'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Administración</p><p class="serif text-2xl val">${p.admin?price(p.admin):'—'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Predial anual</p><p class="serif text-2xl val">${p.predial?price(p.predial):'—'}</p></div></div><div class="grid lg:grid-cols-[1.5fr_1fr] gap-10"><div><p class="eyebrow mb-3">La residencia</p><p class="text-ivory/80 leading-relaxed mb-6">${p.story}</p><div class="flex flex-wrap gap-2 mb-8">${p.features.map(f=>`<span class="feature">${f}</span>`).join('')}</div><div class="grid grid-cols-3 md:grid-cols-6 gap-3 text-center border-t border-champagne/10 pt-6"><div><p class="serif text-xl text-champagne">${p.beds}</p><p class="text-[11px] text-ivory/50">HAB</p></div><div><p class="serif text-xl text-champagne">${p.baths}</p><p class="text-[11px] text-ivory/50">BAÑOS</p></div><div><p class="serif text-xl text-champagne">${p.park}</p><p class="text-[11px] text-ivory/50">PARQ</p></div><div><p class="serif text-xl text-champagne">${p.area}</p><p class="text-[11px] text-ivory/50">M² CONST</p></div><div><p class="serif text-xl text-champagne">${p.lote}</p><p class="text-[11px] text-ivory/50">M² LOTE</p></div><div><p class="serif text-xl text-champagne">${p.estrato}</p><p class="text-[11px] text-ivory/50">ESTRATO</p></div></div></div><div><div class="glass rounded-2xl p-6 mb-6"><p class="eyebrow mb-4">Simulador de crédito</p><label class="text-xs text-ivory/50">Cuota inicial (%)</label><input id="mDown" type="number" value="30" min="10" max="80" class="field mb-3" oninput="calc(${total})"/><label class="text-xs text-ivory/50">Plazo (años)</label><input id="mYears" type="number" value="20" min="5" max="30" class="field mb-3" oninput="calc(${total})"/><label class="text-xs text-ivory/50">Tasa anual (%)</label><input id="mRate" type="number" value="13" step="0.1" class="field mb-4" oninput="calc(${total})"/><div class="hairline my-4"></div><p class="text-xs text-ivory/50">Cuota mensual estimada</p><p id="mOut" class="serif text-2xl text-champagne">—</p></div><p class="text-xs text-ivory/50 mb-2">¿Cuándo quieres visitarlo?</p><div class="flex gap-2 mb-4"><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: visita HOY')">Hoy</button><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: visita MAÑANA')">Mañana</button><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: fin de semana')">Fin de semana</button></div><button onclick="wa('${p.title}')" class="btn-gold w-full rounded-xl py-4 text-sm mb-3">Quiero conocer este inmueble</button><button onclick="shareProp('${p.title}','${p.code}')" class="w-full border border-champagne/30 rounded-xl py-4 text-sm hover:bg-champagne/10 transition mb-3">Compartir</button><button onclick="toast('Solicitud de visita privada enviada')" class="w-full border border-champagne/30 rounded-xl py-4 text-sm hover:bg-champagne/10 transition">Agendar visita privada</button></div></div></div>`;document.getElementById('modal').classList.remove('hidden');document.body.style.overflow='hidden';calc(total);}
 function closeModal(){document.getElementById('modal').classList.add('hidden');document.body.style.overflow='';currentId=null;}
 function calc(total){const down=+document.getElementById('mDown').value/100;const yrs=+document.getElementById('mYears').value;const ea=+document.getElementById('mRate').value/100;const i=Math.pow(1+ea,1/12)-1;const P=total*(1-down);const n=yrs*12;const m=i?P*i/(1-Math.pow(1+i,-n)):P/n;document.getElementById('mOut').textContent=price(m)+' /mes';}
-function shareProp(t,code){const url=location.origin+location.pathname+'?prop='+code;const p=PROPERTIES.find(x=>x.code===code);if(p)document.getElementById('ogImage').setAttribute('content',p.imgs[0]);
+function shareProp(t,code){const url=location.origin+location.pathname+'?prop='+code;const p=PROPERTIES.find(x=>x.code===code);if(p){document.getElementById('ogImage').setAttribute('content',location.origin+'/'+p.imgs[0]);document.getElementById('ogTitle').content=t+' | Grupo Aliado';document.getElementById('ogDesc').content=p.sector+' — '+price(p.priceCOP);}
   if(navigator.share){navigator.share({title:t,text:'Mira esta propiedad de Grupo Aliado',url}).catch(()=>{});}else{navigator.clipboard&&navigator.clipboard.writeText(url);toast('Enlace copiado con la foto de la propiedad');}}
 function wa(title){const msg=encodeURIComponent(`Hola Grupo Aliado. Me interesa: "${title}". ¿Podemos agendar?`);window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');}
 document.querySelectorAll('.svc').forEach(s=>s.addEventListener('click',()=>{const msg=encodeURIComponent(`Hola Grupo Aliado. Me interesa: "${s.dataset.wa}". ¿Podemos agendar?`);window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');}));
@@ -605,7 +614,7 @@ function calcGastos(){const v=num(document.getElementById('gastoValor'));const a
   document.getElementById('gOtros').innerHTML=`<div class="flex justify-between"><span class="text-ivory/70">Copias y certificado de tradición</span><span class="text-champagne">${money(copias)}</span></div>`;
   document.getElementById('gastoTotal').textContent=money(total);document.getElementById('gastoPct').textContent=v?((total/v)*100).toFixed(1)+'% del valor del inmueble':'—';}
 
-/* Formulario registro (submit nativo multipart + redirección a WhatsApp) */
+/* Formulario registro */
 const dz=document.getElementById('dropzone'),fileInput=document.getElementById('rPhotos'),thumbs=document.getElementById('thumbs');
 dz.addEventListener('click',()=>fileInput.click());
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
@@ -633,7 +642,7 @@ let tT;function toast(m){const t=document.getElementById('toast');t.textContent=
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('menuBackdrop').classList.toggle('open');document.querySelector('.hamburger').classList.toggle('active');}
 window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preload').classList.add('fade');},2200);});
 setTimeout(()=>{const tip=document.getElementById('floatTip');tip.classList.add('show');setTimeout(()=>tip.classList.remove('show'),5000);},6000);
-(function(){const m=location.search.match(/prop=([\w-]+)/);if(m){const p=PROPERTIES.find(x=>x.code===m[1]);if(p){document.title=p.title+' | Grupo Aliado';document.getElementById('ogImage').setAttribute('content',p.imgs[0]);}}})();
+(function(){const m=location.search.match(/prop=([\w-]+)/);if(m){const p=PROPERTIES.find(x=>x.code===m[1]);if(p){document.title=p.title+' | Grupo Aliado';document.getElementById('ogImage').setAttribute('content',location.origin+'/'+p.imgs[0]);}}})();
 
 renderGrid();renderZones();renderTimeline();calcCredito();calcGastos();
 </script>
