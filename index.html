@@ -8,15 +8,21 @@
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png"/>
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png"/>
+<link rel="manifest" href="assets/icons/site.webmanifest"/>
 <meta name="theme-color" content="#0B0D10"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Grupo Aliado"/>
-<meta property="og:title" content="Grupo Aliado | Inmobiliaria, Financiera y Jurídica en un solo aliado"/>
-<meta property="og:description" content="Propiedad, crédito y lo legal en un solo lugar. Inversión en Colombia y EE.UU."/>
-<meta property="og:image" id="ogImage" content="assets/icons/og-cover.jpg"/>
-<meta property="og:url" content="https://grupo-aliado.vercel.app/"/>
+<meta property="og:title" content="Grupo Aliado | Inmobiliaria, Financiera y Jurídica en Cali y el Valle del Cauca"/>
+<meta property="og:description" content="Portafolio de inmuebles en venta y arriendo en Cali, Jamundí y el Valle. Calculadoras de crédito y gastos notariales. Colombianos en el exterior. Actualizado en vivo."/>
+<meta property="og:image" id="ogImage" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Grupo Aliado - Servicios Financieros e Inmobiliarios"/>
+<meta property="og:url" content="https://grupo-aliado-delta.vercel.app/"/>
 <meta property="og:locale" content="es_CO"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Grupo Aliado | Inmobiliaria, Financiera y Jurídica en Cali"/>
+<meta name="twitter:image" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -28,13 +34,11 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   :root{--champagne:#C5A059;--obsidian:#0B0D10;--carbon:#14181F;}
   html{scroll-behavior:smooth}
   body{background:var(--obsidian);color:#FAF9F6;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  /* Scrollbar minimalista dorado */
   ::-webkit-scrollbar{width:7px;height:7px}
   ::-webkit-scrollbar-track{background:#0B0D10}
   ::-webkit-scrollbar-thumb{background:var(--champagne);border-radius:99px}
   ::-webkit-scrollbar-thumb:hover{background:#E4C88C}
   html{scrollbar-width:thin;scrollbar-color:var(--champagne) #0B0D10}
-  /* Sin spinners en inputs numéricos */
   input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   input[type=number]{-moz-appearance:textfield}
   .serif{font-family:'Playfair Display',serif}
@@ -66,15 +70,18 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   .mosaic img:first-child{grid-row:1/3}.mosaic img{object-fit:cover;width:100%;height:100%;cursor:pointer;transition:.4s}.mosaic img:hover{filter:brightness(1.12)}
   .ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1208,#3A2415);color:#C5A059;font-family:'Playfair Display',serif;text-align:center;padding:1rem}
   ::selection{background:var(--champagne);color:#0B0D10}
-  .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;flex-shrink:0}
   .hamburger span{width:26px;height:2px;background:var(--champagne);transition:all .3s ease}
   .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
   .hamburger.active span:nth-child(2){opacity:0}
   .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
-  .mobile-menu{position:fixed;top:0;right:-100%;width:82%;max-width:400px;height:100vh;background:var(--obsidian);border-left:1px solid rgba(197,160,89,.2);transition:right .4s ease;z-index:60;padding:110px 40px 40px;overflow-y:auto}
+  .mobile-menu{position:fixed;top:0;right:-100%;width:80%;max-width:330px;height:100vh;background:rgba(11,13,16,.97);backdrop-filter:blur(20px);border-left:1px solid rgba(197,160,89,.2);transition:right .4s ease;z-index:70;padding:84px 28px 28px;overflow-y:auto}
   .mobile-menu.open{right:0}
-  .mobile-menu a{display:block;padding:18px 0;font-size:1.25rem;border-bottom:1px solid rgba(197,160,89,.1);transition:color .3s}
+  .mobile-menu a{display:block;padding:13px 0;font-size:1.05rem;border-bottom:1px solid rgba(197,160,89,.1);transition:color .3s}
   .mobile-menu a:hover{color:var(--champagne)}
+  .mobile-menu .mm-title{font-size:.62rem;letter-spacing:.3em;color:var(--champagne);text-transform:uppercase;margin-bottom:4px;padding-top:12px}
+  .menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .4s}
+  .menu-backdrop.open{opacity:1;pointer-events:auto}
   #preload{position:fixed;inset:0;background:linear-gradient(135deg,#0B0D10 0%,#1a1208 50%,#0B0D10 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.2s ease}
   #preload.fade{opacity:0;pointer-events:none}
   .preload-logo{animation:preloadPulse 2s ease-in-out infinite}
@@ -107,18 +114,15 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   .calc-toggle{transition:.3s}
   .calc-toggle.active{background:var(--champagne);color:#0B0D10;font-weight:600}
   input[type=range]{accent-color:var(--champagne)}
-  /* Card de stat premium (sección exterior) */
   .stat-card{transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease}
   .stat-card:hover{transform:translateY(-6px);border-color:var(--champagne);box-shadow:0 24px 50px -20px rgba(197,160,89,.55)}
   .stat-card:hover .stat-num{transform:scale(1.12);color:#E4C88C}
   .stat-num{transition:transform .4s ease,color .4s ease}
-  /* Checkbox dorado personalizado */
   .ck{appearance:none;width:22px;height:22px;border:1.5px solid rgba(197,160,89,.4);border-radius:6px;cursor:pointer;transition:.25s;position:relative;flex-shrink:0}
   .ck:checked{background:var(--champagne);border-color:var(--champagne)}
   .ck:checked::after{content:'';position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #0B0D10;border-width:0 2px 2px 0;transform:rotate(45deg)}
   .ck-box{transition:.3s;border:1px solid rgba(197,160,89,.12);border-radius:14px;padding:1rem}
   .ck-box.on{border-color:var(--champagne);background:rgba(197,160,89,.06)}
-  /* Ficha: cards legibles sobre foto */
   .spec-card{background:rgba(11,13,16,.92)!important;border:1px solid rgba(197,160,89,.25)}
   .spec-card .eyebrow{color:rgba(250,249,246,.6)}
   .spec-card .val{color:#E4C88C}
@@ -132,10 +136,11 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
 
 <div id="preload"><img src="assets/logo/logo-horizontal.png" alt="Grupo Aliado" class="h-56 w-auto preload-logo"/><p class="preload-text">GRUPO ALIADO</p></div>
 
-<nav id="nav" class="fixed top-0 inset-x-0 z-40 py-4 transition-all duration-500">
-  <div class="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
-    <a href="#" class="flex items-center"><img src="assets/logo/logo-horizontal.png" alt="Grupo Aliado" class="h-20 w-auto"/></a>
-    <ul class="hidden lg:flex items-center gap-8 text-[15px] tracking-wide text-ivory/80">
+<!-- NAV (logo escalable + elementos con shrink-0 para no cortarse) -->
+<nav id="nav" class="fixed top-0 inset-x-0 z-40 py-3 md:py-4 transition-all duration-500">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3">
+    <a href="#" class="flex items-center shrink-0"><img src="assets/logo/logo-horizontal.png" alt="Grupo Aliado" class="h-12 sm:h-14 md:h-16 w-auto"/></a>
+    <ul class="hidden lg:flex items-center gap-7 xl:gap-9 text-[15px] tracking-wide text-ivory/80">
       <li><a href="#coleccion" class="navlink">Propiedades</a></li>
       <li><a href="#zonas" class="navlink">Zonas</a></li>
       <li><a href="#proceso" class="navlink">Acompañamos</a></li>
@@ -143,18 +148,20 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
       <li><a href="#equipo" class="navlink">Nosotros</a></li>
       <li><a href="#consigna" class="navlink">Vender</a></li>
     </ul>
-    <div class="flex items-center gap-4">
-      <div class="hidden sm:flex items-center border border-champagne/30 rounded-full overflow-hidden text-xs">
-        <button data-cur="COP" class="cur-btn px-3 py-1.5 bg-champagne text-obsidian font-semibold">COP</button>
-        <button data-cur="USD" class="cur-btn px-3 py-1.5 text-ivory/70">USD</button>
+    <div class="flex items-center gap-2 sm:gap-3 md:gap-4 shrink-0">
+      <div class="flex items-center border border-champagne/30 rounded-full overflow-hidden text-xs shrink-0">
+        <button data-cur="COP" class="cur-btn px-2.5 sm:px-3 py-1.5 bg-champagne text-obsidian font-semibold">COP</button>
+        <button data-cur="USD" class="cur-btn px-2.5 sm:px-3 py-1.5 text-ivory/70">USD</button>
       </div>
-      <a href="#consigna" class="hidden md:block text-sm border border-champagne/40 text-champagne px-5 py-2.5 rounded-full hover:bg-champagne hover:text-obsidian transition">Asesoría directa</a>
+      <a href="#consigna" class="hidden md:block text-sm border border-champagne/40 text-champagne px-4 lg:px-5 py-2.5 rounded-full hover:bg-champagne hover:text-obsidian transition whitespace-nowrap shrink-0">Asesoría directa</a>
       <div class="hamburger lg:hidden" onclick="toggleMenu()"><span></span><span></span><span></span></div>
     </div>
   </div>
 </nav>
 
+<div class="menu-backdrop" id="menuBackdrop" onclick="toggleMenu()"></div>
 <div class="mobile-menu" id="mobileMenu">
+  <p class="mm-title">Navegación</p>
   <a href="#coleccion" onclick="toggleMenu()">Propiedades</a>
   <a href="#zonas" onclick="toggleMenu()">Explora por Zona</a>
   <a href="#proceso" onclick="toggleMenu()">Cómo Acompañamos</a>
@@ -162,7 +169,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   <a href="#gastos" onclick="toggleMenu()">Gastos Notariales</a>
   <a href="#equipo" onclick="toggleMenu()">Nosotros</a>
   <a href="#consigna" onclick="toggleMenu()">Vender</a>
-  <a href="https://wa.me/573016592388" class="btn-gold rounded-full px-6 py-3 text-center mt-8 inline-block">WhatsApp</a>
+  <a href="https://wa.me/573016592388" class="btn-gold rounded-full px-6 py-3 text-center mt-6 inline-block text-sm">WhatsApp</a>
 </div>
 
 <header class="relative min-h-screen flex items-end pb-24 pt-32">
@@ -275,7 +282,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
         <div class="glass stat-card rounded-xl p-4 text-center"><p class="serif text-2xl text-champagne stat-num">CO+US</p><p class="text-[11px] text-ivory/50 mt-1">INVERSIÓN LOCAL Y EXTERIOR</p></div>
         <div class="glass stat-card rounded-xl p-4 text-center"><p class="serif text-2xl text-champagne stat-num">24h</p><p class="text-[11px] text-ivory/50 mt-1">RESPUESTA AL ASESOR</p></div>
       </div>
-      <button class="btn-gold rounded-full px-8 py-4 text-sm" onclick="wa('Asesoría internacional')">Asesoría internacional</button>
+      <button class="btn-gold rounded-full px-8 py-4 text-sm mx-auto lg:mx-0" onclick="wa('Asesoría internacional')">Asesoría internacional</button>
     </div>
     <div class="reveal rounded-3xl overflow-hidden border border-champagne/15 relative h-[440px]">
       <img src="assets/hero/exterior.webp" class="w-full h-full object-cover" loading="lazy" alt="Colombianos en el exterior"/>
@@ -285,6 +292,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
+<!-- LOS 3 PILARES -->
 <section id="pilares" class="py-28 bg-carbon/40 border-y border-champagne/10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="text-center max-w-2xl mx-auto mb-16 reveal">
@@ -330,6 +338,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
+<!-- SELLO GRUPO ALIADO -->
 <section class="py-24" style="background:linear-gradient(135deg,#3A2415,#0B0D10)">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="text-center max-w-2xl mx-auto mb-14 reveal">
@@ -347,7 +356,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- CALCULADORA DE CRÉDITO (matemática corregida) -->
+<!-- CALCULADORA DE CRÉDITO -->
 <section id="calculadora" class="py-28 bg-carbon/40 border-y border-champagne/10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="text-center max-w-2xl mx-auto mb-16 reveal">
@@ -427,7 +436,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- CALCULADORA DE GASTOS (matemática corregida) -->
+<!-- CALCULADORA DE GASTOS -->
 <section id="gastos" class="py-28">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="text-center max-w-2xl mx-auto mb-16 reveal">
@@ -498,7 +507,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- REGISTRA TU PROPIEDAD (fotos por email + WhatsApp) -->
+<!-- REGISTRA TU PROPIEDAD -->
 <section id="consigna" class="py-28 bg-carbon/30">
   <div class="max-w-3xl mx-auto px-6 md:px-10 text-center">
     <p class="eyebrow mb-4 reveal">Vender con Nosotros</p>
@@ -532,7 +541,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="hairline mb-16"></div>
     <div class="grid md:grid-cols-4 gap-10">
-      <div class="md:col-span-2"><img src="assets/logo/logo-horizontal.png" alt="Grupo Aliado" class="h-20 w-auto mb-4"/><p class="text-ivory/50 text-sm max-w-sm">Servicios Financieros e Inmobiliarios. Tu aliado integral para hacer realidad tu sueño de casa propia o de inversión.</p></div>
+      <div class="md:col-span-2"><img src="assets/logo/logo-horizontal.png" alt="Grupo Aliado" class="h-16 w-auto mb-4"/><p class="text-ivory/50 text-sm max-w-sm">Servicios Financieros e Inmobiliarios. Tu aliado integral para hacer realidad tu sueño de casa propia o de inversión.</p></div>
       <div><p class="eyebrow mb-4">Servicios</p><ul class="text-sm text-ivory/60 space-y-2"><li>Inmobiliaria</li><li>Financiera</li><li>Jurídica</li><li>Colombianos en el exterior</li></ul></div>
       <div><p class="eyebrow mb-4">Contacto</p><ul class="text-sm text-ivory/60 space-y-3">
         <li class="flex items-center gap-2"><svg class="w-4 h-4 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Cali · Jamundí · Valle</li>
@@ -562,7 +571,6 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
 const RATE=4050, WA="573016592388";
 const SMMLV=1750905, LIM_VIS=150*SMMLV, LIM_VIP=200*SMMLV;
 
-/* helpers de formato */
 function maskMoney(el){let v=el.value.replace(/\D/g,'');el.value=v?Number(v).toLocaleString('es-CO'):'';}
 function num(el){return Number((el.value||'').replace(/\D/g,''))||0;}
 function money(n){return '$'+new Intl.NumberFormat('es-CO').format(Math.round(n));}
@@ -610,7 +618,6 @@ let flow='comprar';
 function renderTimeline(){document.getElementById('timeline').innerHTML=FLOWS[flow].map(s=>`<div class="tl-step reveal in"><h4 class="serif text-xl mb-2">${s.t}</h4><p class="text-sm text-ivory/60">${s.d}</p></div>`).join('');}
 document.querySelectorAll('.tab-btn[data-flow]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn[data-flow]').forEach(x=>x.classList.remove('active'));b.classList.add('active');flow=b.dataset.flow;renderTimeline();}));
 
-/* MODAL con cards legibles */
 let currentId=null,lbIndex=0,lbImages=[];
 function openModal(id){const p=PROPERTIES.find(x=>x.id===id);if(!p)return;currentId=id;lbImages=p.imgs;const total=p.priceCOP;const m2=total&&p.area?Math.round(total/p.area):0;document.getElementById('modalBody').innerHTML=`<div class="relative">${p.yt?`<div class="w-full h-72 md:h-96"><iframe src="https://www.youtube.com/embed/${p.yt}?rel=0&modestbranding=1" class="w-full h-full" style="border:0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:`<img src="${p.imgs[0]}" class="w-full h-72 md:h-96 object-cover"/>`}<span class="absolute bottom-4 left-4 chip bg-obsidian/80 text-champagne">Recorrido en video</span></div><div class="p-8 md:p-12"><div class="flex flex-wrap gap-2 mb-4">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip text-champagne/70">${p.code}</span><span class="chip text-champagne/70">Estrato ${p.estrato}</span></div><h2 class="serif text-4xl mb-2">${p.title}</h2><p class="text-ivory/60 mb-8">${p.sector}</p><div class="mosaic mb-8">${p.imgs.slice(0,5).map((im,i)=>`<img src="${im}" onclick="openLB(${i})" loading="lazy" alt="" onerror="this.outerHTML='<div class=\\'ph\\'>Foto ${i+1}</div>'"/>`).join('')}</div><div class="grid md:grid-cols-4 gap-4 mb-10"><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Valor de venta</p><p class="serif text-2xl val">${total?price(total):'A definir'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Precio / m²</p><p class="serif text-2xl val">${m2?price(m2):'—'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Administración</p><p class="serif text-2xl val">${p.admin?price(p.admin):'—'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Predial anual</p><p class="serif text-2xl val">${p.predial?price(p.predial):'—'}</p></div></div><div class="grid lg:grid-cols-[1.5fr_1fr] gap-10"><div><p class="eyebrow mb-3">La residencia</p><p class="text-ivory/80 leading-relaxed mb-6">${p.story}</p><div class="flex flex-wrap gap-2 mb-8">${p.features.map(f=>`<span class="feature">${f}</span>`).join('')}</div><div class="grid grid-cols-3 md:grid-cols-6 gap-3 text-center border-t border-champagne/10 pt-6"><div><p class="serif text-xl text-champagne">${p.beds}</p><p class="text-[11px] text-ivory/50">HAB</p></div><div><p class="serif text-xl text-champagne">${p.baths}</p><p class="text-[11px] text-ivory/50">BAÑOS</p></div><div><p class="serif text-xl text-champagne">${p.park}</p><p class="text-[11px] text-ivory/50">PARQ</p></div><div><p class="serif text-xl text-champagne">${p.area}</p><p class="text-[11px] text-ivory/50">M² CONST</p></div><div><p class="serif text-xl text-champagne">${p.lote}</p><p class="text-[11px] text-ivory/50">M² LOTE</p></div><div><p class="serif text-xl text-champagne">${p.estrato}</p><p class="text-[11px] text-ivory/50">ESTRATO</p></div></div></div><div><div class="glass rounded-2xl p-6 mb-6"><p class="eyebrow mb-4">Simulador de crédito</p><label class="text-xs text-ivory/50">Cuota inicial (%)</label><input id="mDown" type="number" value="30" min="10" max="80" class="field mb-3" oninput="calc(${total})"/><label class="text-xs text-ivory/50">Plazo (años)</label><input id="mYears" type="number" value="20" min="5" max="30" class="field mb-3" oninput="calc(${total})"/><label class="text-xs text-ivory/50">Tasa anual (%)</label><input id="mRate" type="number" value="13" step="0.1" class="field mb-4" oninput="calc(${total})"/><div class="hairline my-4"></div><p class="text-xs text-ivory/50">Cuota mensual estimada</p><p id="mOut" class="serif text-2xl text-champagne">—</p></div><p class="text-xs text-ivory/50 mb-2">¿Cuándo quieres visitarlo?</p><div class="flex gap-2 mb-4"><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: visita HOY')">Hoy</button><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: visita MAÑANA')">Mañana</button><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: fin de semana')">Fin de semana</button></div><button onclick="wa('${p.title}')" class="btn-gold w-full rounded-xl py-4 text-sm mb-3">Quiero conocer este inmueble</button><button onclick="shareProp('${p.title}','${p.code}')" class="w-full border border-champagne/30 rounded-xl py-4 text-sm hover:bg-champagne/10 transition mb-3">Compartir</button><button onclick="toast('Solicitud de visita privada enviada')" class="w-full border border-champagne/30 rounded-xl py-4 text-sm hover:bg-champagne/10 transition">Agendar visita privada</button></div></div></div>`;document.getElementById('modal').classList.remove('hidden');document.body.style.overflow='hidden';calc(total);}
 function closeModal(){document.getElementById('modal').classList.add('hidden');document.body.style.overflow='';currentId=null;}
@@ -625,7 +632,6 @@ function lbPrev(){lbIndex=(lbIndex-1+lbImages.length)%lbImages.length;document.g
 function lbNext(){lbIndex=(lbIndex+1)%lbImages.length;document.getElementById('lbImg').src=lbImages[lbIndex];}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLB();}});
 
-/* CALCULADORA DE CRÉDITO (fórmula efectiva) */
 let visType='vis',ingType='emp';
 function setVis(v){visType=v;document.querySelectorAll('[data-vis]').forEach(b=>{b.classList.toggle('active',b.dataset.vis===v);b.classList.toggle('text-ivory/50',b.dataset.vis!==v);});document.getElementById('visNote').textContent=v==='vis'?'Mínimo exigido para VIS/VIP: 20%':'Mínimo exigido para No VIS: 30%';document.getElementById('calcCuota').min=v==='vis'?20:30;if(+document.getElementById('calcCuota').value<(v==='vis'?20:30))document.getElementById('calcCuota').value=v==='vis'?20:30;document.getElementById('calcTasa').value=v==='vis'?12.5:14;calcCredito();}
 function setIng(i){ingType=i;document.querySelectorAll('[data-ing]').forEach(b=>{b.classList.toggle('active',b.dataset.ing===i);b.classList.toggle('text-ivory/50',b.dataset.ing!==i);});document.getElementById('indNote').classList.toggle('hidden',i!=='ind');calcCredito();}
@@ -636,22 +642,23 @@ function calcCredito(){autoVis();const v=num(document.getElementById('calcValor'
   document.getElementById('calcInicial').textContent=money(inicial);
   document.getElementById('calcIngresoMin').textContent=money(ingresoMin);
   const alertBox=document.getElementById('calcAlert');
-  if(ing>0){const rel=cuota/ing;document.getElementById('calcRel').textContent=(rel*100).toFixed(1)+'%';if(rel>limite){alertBox.classList.remove('hidden');alertBox.innerHTML=`Supera el ${Math.round(limite*100)}% recomendado para ${visType==='vis'?'VIS/VIP':'No VIS'} — probablemente necesitarías más cuota inicial, más plazo, o mayor ingreso.`;}else{alertBox.classList.remove('hidden');alertBox.style.background='rgba(34,197,94,.12)';alertBox.style.borderColor='rgba(34,197,94,.4)';alertBox.style.color='#86efac';alertBox.innerHTML='Tu relación cuota/ingreso está dentro del rango recomendado.';}}else{document.getElementById('calcRel').textContent='—';alertBox.classList.add('hidden');}
+  if(ing>0){const rel=cuota/ing;document.getElementById('calcRel').textContent=(rel*100).toFixed(1)+'%';if(rel>limite){alertBox.classList.remove('hidden');alertBox.style.background='rgba(197,160,89,.12)';alertBox.style.borderColor='rgba(197,160,89,.4)';alertBox.style.color='#E4C88C';alertBox.innerHTML=`Supera el ${Math.round(limite*100)}% recomendado para ${visType==='vis'?'VIS/VIP':'No VIS'} — probablemente necesitarías más cuota inicial, más plazo, o mayor ingreso.`;}else{alertBox.classList.remove('hidden');alertBox.style.background='rgba(34,197,94,.12)';alertBox.style.borderColor='rgba(34,197,94,.4)';alertBox.style.color='#86efac';alertBox.innerHTML='Tu relación cuota/ingreso está dentro del rango recomendado.';}}else{document.getElementById('calcRel').textContent='—';alertBox.classList.add('hidden');}
   const docs=ingType==='emp'?['Cédula de ciudadanía (ampliada al 150%)','Certificación laboral reciente (cargo, salario, antigüedad)','Últimos 3 desprendibles de pago','Declaración de renta del último año (o carta de no declarante)']:['Cédula de ciudadanía','RUT vigente','Declaración de renta de los últimos 2 años','Certificado de ingresos de contador público','Extractos bancarios de los últimos 6-12 meses'];
   document.getElementById('calcDocs').innerHTML=docs.map(d=>`<li>• ${d}</li>`).join('');}
 
-/* CALCULADORA DE GASTOS (tabla progresiva calibrada) */
 function toggleBox(id,on){document.getElementById(id).classList.toggle('on',on);}
 function derRegistro(base){const tr=[[100e6,.005],[300e6,.007],[700e6,.0119],[1000e6,.02978],[Infinity,.032]];let prev=0,tot=0;for(const[cap,r]of tr){const seg=Math.min(base,cap)-prev;if(seg>0)tot+=seg*r;prev=cap;if(base<=cap)break;}return tot;}
 function calcGastos(){const v=num(document.getElementById('gastoValor'));const a=num(document.getElementById('gastoAvaluo'));const base=Math.max(v,a);const hip=document.getElementById('gastoHipoteca').checked;const credBox=document.getElementById('gastoCredito');if(!credBox.value)credBox.value=Math.round(v*0.7).toLocaleString('es-CO');const cred=num(credBox);const afect=document.getElementById('gastoAfect').checked;const patrim=document.getElementById('gastoPatrim').checked;
   const notComp=base*0.0027,impReg=base*0.01,derReg=derRegistro(base),copias=94500;let total=notComp+impReg+derReg+copias;
   document.getElementById('gComp').innerHTML=`<div class="flex justify-between"><span class="text-ivory/70">Derechos notariales <span class="text-ivory/40 text-xs">(tu mitad, 0,27%)</span></span><span class="text-champagne">${money(notComp)}</span></div><div class="flex justify-between"><span class="text-ivory/70">Impuesto de registro (boleta fiscal) <span class="text-ivory/40 text-xs">(1%)</span></span><span class="text-champagne">${money(impReg)}</span></div><div class="flex justify-between"><span class="text-ivory/70">Derechos de registro <span class="text-ivory/40 text-xs">(incluye 2% sistematización)</span></span><span class="text-champagne">${money(derReg)}</span></div>`;
+  document.getElementById('gastoHipBox').classList.toggle('hidden',!hip);
   if(hip){const notHip=cred*0.00378,impHip=cred*0.01,derHip=cred*0.009517;total+=notHip+impHip+derHip;document.getElementById('gHip').innerHTML=`<div class="flex justify-between"><span class="text-ivory/70">Derechos notariales de la hipoteca <span class="text-ivory/40 text-xs">(0,54% con descuento 70%)</span></span><span class="text-champagne">${money(notHip)}</span></div><div class="flex justify-between"><span class="text-ivory/70">Impuesto de registro de la hipoteca <span class="text-ivory/40 text-xs">(1%)</span></span><span class="text-champagne">${money(impHip)}</span></div><div class="flex justify-between"><span class="text-ivory/70">Derechos de registro de la hipoteca</span><span class="text-champagne">${money(derHip)}</span></div>`;}
+  document.getElementById('gastoGravBox').classList.toggle('hidden',!afect&&!patrim);
   let grav='';if(afect){total+=107814+239586;grav+=`<div class="flex justify-between"><span class="text-ivory/70">Afectación a vivienda familiar <span class="text-ivory/40 text-xs">(notaría + registro)</span></span><span class="text-champagne">${money(107814+239586)}</span></div>`;}if(patrim){total+=108052+239586;grav+=`<div class="flex justify-between"><span class="text-ivory/70">Patrimonio de familia <span class="text-ivory/40 text-xs">(notaría + registro)</span></span><span class="text-champagne">${money(108052+239586)}</span></div>`;}
+  document.getElementById('gGrav').innerHTML=grav;
   document.getElementById('gOtros').innerHTML=`<div class="flex justify-between"><span class="text-ivory/70">Copias y certificado de tradición</span><span class="text-champagne">${money(copias)}</span></div>`;
   document.getElementById('gastoTotal').textContent=money(total);document.getElementById('gastoPct').textContent=v?((total/v)*100).toFixed(1)+'% del valor del inmueble':'—';}
 
-/* FORMULARIO con fotos por email (FormSubmit) + WhatsApp */
 const dz=document.getElementById('dropzone'),fileInput=document.getElementById('rPhotos'),thumbs=document.getElementById('thumbs');
 dz.addEventListener('click',()=>fileInput.click());
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
@@ -665,15 +672,13 @@ document.getElementById('sendReg').addEventListener('click',async()=>{const n=do
   const msg=encodeURIComponent(`Hola Grupo Aliado. Quiero registrar mi propiedad:\n\nNombre: ${n}\nWhatsApp: ${p}\nTipo: ${t}\nUbicación: ${s}\nÁrea: ${ar} m²\nPrecio: ${pr}\nFotos: enviadas por correo ✓`);
   window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');});
 
-/* NAV + REVEAL + TOAST + PRELOAD + MENÚ + TOOLTIP */
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 let tT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.remove('opacity-0','translate-y-4');clearTimeout(tT);tT=setTimeout(()=>t.classList.add('opacity-0','translate-y-4'),2800);}
-function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.querySelector('.hamburger').classList.toggle('active');}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('menuBackdrop').classList.toggle('open');document.querySelector('.hamburger').classList.toggle('active');}
 window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preload').classList.add('fade');},2200);});
 setTimeout(()=>{const tip=document.getElementById('floatTip');tip.classList.add('show');setTimeout(()=>tip.classList.remove('show'),5000);},6000);
 
-/* OG por query param */
 (function(){const m=location.search.match(/prop=([\w-]+)/);if(m){const p=PROPERTIES.find(x=>x.code===m[1]);if(p){document.title=p.title+' | Grupo Aliado';document.getElementById('ogImage').setAttribute('content',p.imgs[0]);}}})();
 
 renderGrid();renderZones();renderTimeline();calcCredito();calcGastos();
