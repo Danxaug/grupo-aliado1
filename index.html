@@ -7,13 +7,14 @@
 <meta name="description" content="Hacemos realidad tu sueño de casa propia o de inversión en Cali, Jamundí y el Valle del Cauca. Asesoría inmobiliaria, financiera y jurídica en un solo aliado."/>
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png"/>
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png"/>
 <link rel="manifest" href="assets/icons/site.webmanifest"/>
 <meta name="theme-color" content="#0B0D10"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Grupo Aliado"/>
-<meta property="og:title" content="Grupo Aliado | Inmobiliaria, Financiera y Jurídica en Cali y el Valle del Cauca"/>
-<meta property="og:description" content="Portafolio de inmuebles en venta y arriendo en Cali, Jamundí y el Valle. Calculadoras de crédito y gastos notariales. Colombianos en el exterior. Actualizado en vivo."/>
+<meta property="og:title" id="ogTitle" content="Grupo Aliado | Inmobiliaria, Financiera y Jurídica en Cali y el Valle del Cauca"/>
+<meta property="og:description" id="ogDesc" content="Portafolio de inmuebles en venta y arriendo en Cali, Jamundí y el Valle. Calculadoras de crédito y gastos notariales. Colombianos en el exterior. Actualizado en vivo."/>
 <meta property="og:image" id="ogImage" content="https://grupo-aliado-delta.vercel.app/assets/icons/og-cover.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
@@ -88,18 +89,23 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   .preload-text{color:var(--champagne);font-family:'Playfair Display',serif;font-size:1.6rem;letter-spacing:.35em;margin-top:2rem;opacity:0;animation:fadeInText 1s ease .5s forwards}
   @keyframes preloadPulse{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
   @keyframes fadeInText{to{opacity:1}}
-  .feature{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;border:1px solid rgba(197,160,89,.25);border-radius:999px;padding:.45rem .9rem;color:rgba(250,249,246,.8)}
+  .feature{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;border:1px solid rgba(197,160,89,.25);border-radius:999px;padding:.45rem .9rem;color:rgba(250,249,246,.85);background:rgba(11,13,16,.5)}
   .feature::before{content:'';width:6px;height:6px;border-radius:99px;background:var(--champagne);flex-shrink:0}
   .tab-btn{padding:.6rem 1.4rem;border-radius:12px;font-weight:600;font-size:.9rem;transition:.3s;color:rgba(250,249,246,.6)}
   .tab-btn.active{background:var(--champagne);color:#0B0D10}
   .cat-chip{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;padding:.55rem 1rem;border:1px solid rgba(197,160,89,.25);border-radius:999px;font-size:.85rem;color:rgba(250,249,246,.75);cursor:pointer;transition:.3s}
   .cat-chip:hover,.cat-chip.active{border-color:var(--champagne);color:var(--champagne);background:rgba(197,160,89,.08)}
   #advFilters{max-height:0;overflow:hidden;transition:max-height .5s ease}
-  #advFilters.open{max-height:200px}
+  #advFilters.open{max-height:220px}
   .zone-card{position:relative;border-radius:18px;overflow:hidden;height:200px;cursor:pointer;border:1px solid rgba(197,160,89,.12)}
   .zone-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
   .zone-card:hover img{transform:scale(1.08)}
-  .zone-card .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,13,16,.9),transparent 60%)}
+  .zone-card .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,13,16,.92),transparent 60%)}
+  @media (max-width: 768px) {
+    .zone-card { height: 140px; border-radius: 14px; }
+    .zone-card .serif { font-size: 1rem; }
+    .zone-card .text-xs { font-size: 0.65rem; }
+  }
   .tl-step{position:relative;padding:1.6rem;border-radius:16px;border:1px solid rgba(197,160,89,.15);background:rgba(20,24,31,.4);transition:.4s}
   .tl-step:hover{border-color:var(--champagne);transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(197,160,89,.4)}
   .float-btn{position:relative;width:60px;height:60px;border-radius:99px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transition:transform .3s}
@@ -111,9 +117,9 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   .dropzone{border:2px dashed rgba(197,160,89,.3);border-radius:16px;padding:2rem;text-align:center;cursor:pointer;transition:.3s}
   .dropzone:hover,.dropzone.drag{border-color:var(--champagne);background:rgba(197,160,89,.05)}
   .thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid rgba(197,160,89,.3)}
-  .calc-toggle{transition:.3s}
-  .calc-toggle.active{background:var(--champagne);color:#0B0D10;font-weight:600}
-  input[type=range]{accent-color:var(--champagne)}
+  .calc-toggle{transition:.3s;border:1px solid rgba(197,160,89,.3)}
+  .calc-toggle.active{background:var(--champagne);color:#0B0D10;font-weight:600;border-color:var(--champagne)}
+  input[type=range]{accent-color:var(--champagne);width:100%}
   .stat-card{transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease}
   .stat-card:hover{transform:translateY(-6px);border-color:var(--champagne);box-shadow:0 24px 50px -20px rgba(197,160,89,.55)}
   .stat-card:hover .stat-num{transform:scale(1.12);color:#E4C88C}
@@ -136,11 +142,11 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
 
 <div id="preload"><img src="assets/logo/logo-horizontal.png" alt="Grupo Aliado" class="h-56 w-auto preload-logo"/><p class="preload-text">GRUPO ALIADO</p></div>
 
-<!-- NAV (logo escalable + elementos con shrink-0 para no cortarse) -->
+<!-- NAV (sin botón redundante, logo escalable) -->
 <nav id="nav" class="fixed top-0 inset-x-0 z-40 py-3 md:py-4 transition-all duration-500">
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3">
     <a href="#" class="flex items-center shrink-0"><img src="assets/logo/logo-horizontal.png" alt="Grupo Aliado" class="h-12 sm:h-14 md:h-16 w-auto"/></a>
-    <ul class="hidden lg:flex items-center gap-7 xl:gap-9 text-[15px] tracking-wide text-ivory/80">
+    <ul class="hidden lg:flex items-center gap-6 xl:gap-8 text-[15px] tracking-wide text-ivory/80">
       <li><a href="#coleccion" class="navlink">Propiedades</a></li>
       <li><a href="#zonas" class="navlink">Zonas</a></li>
       <li><a href="#proceso" class="navlink">Acompañamos</a></li>
@@ -148,12 +154,11 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
       <li><a href="#equipo" class="navlink">Nosotros</a></li>
       <li><a href="#consigna" class="navlink">Vender</a></li>
     </ul>
-    <div class="flex items-center gap-2 sm:gap-3 md:gap-4 shrink-0">
+    <div class="flex items-center gap-3 shrink-0">
       <div class="flex items-center border border-champagne/30 rounded-full overflow-hidden text-xs shrink-0">
-        <button data-cur="COP" class="cur-btn px-2.5 sm:px-3 py-1.5 bg-champagne text-obsidian font-semibold">COP</button>
-        <button data-cur="USD" class="cur-btn px-2.5 sm:px-3 py-1.5 text-ivory/70">USD</button>
+        <button data-cur="COP" class="cur-btn px-3 py-1.5 bg-champagne text-obsidian font-semibold">COP</button>
+        <button data-cur="USD" class="cur-btn px-3 py-1.5 text-ivory/70">USD</button>
       </div>
-      <a href="#consigna" class="hidden md:block text-sm border border-champagne/40 text-champagne px-4 lg:px-5 py-2.5 rounded-full hover:bg-champagne hover:text-obsidian transition whitespace-nowrap shrink-0">Asesoría directa</a>
       <div class="hamburger lg:hidden" onclick="toggleMenu()"><span></span><span></span><span></span></div>
     </div>
   </div>
@@ -172,6 +177,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   <a href="https://wa.me/573016592388" class="btn-gold rounded-full px-6 py-3 text-center mt-6 inline-block text-sm">WhatsApp</a>
 </div>
 
+<!-- HERO -->
 <header class="relative min-h-screen flex items-end pb-24 pt-32">
   <div class="absolute inset-0">
     <video autoplay muted loop playsinline class="w-full h-full object-cover" poster="assets/fotos/casa1_01.jpg">
@@ -181,9 +187,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
   <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 w-full">
     <p class="eyebrow reveal mb-6">Desde Cali · Aliado Integral · Colombia & Exterior</p>
-    <h1 class="serif text-5xl md:text-7xl lg:text-[5rem] leading-[1.03] max-w-4xl reveal">
-      Tu vivienda propia<br/>empieza por <span class="italic text-champagne">los números correctos</span>.
-    </h1>
+    <h1 class="serif text-5xl md:text-7xl lg:text-[5rem] leading-[1.03] max-w-4xl reveal">Tu vivienda propia<br/>empieza por <span class="italic text-champagne">los números correctos</span>.</h1>
     <p class="text-ivory/75 max-w-2xl mt-6 text-lg md:text-xl reveal">En Grupo Aliado te asesoro en la compra, venta e inversión de inmuebles en Cali, Jamundí y el Valle, y resuelvo tu financiación bancaria y tus trámites legales para que decidas con claridad.</p>
     <div class="glass rounded-3xl p-4 md:p-5 mt-12 max-w-5xl reveal">
       <div class="flex gap-2 mb-4">
@@ -200,17 +204,13 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
         <button id="searchBtn" class="btn-gold rounded-xl px-6 py-3 text-sm">Buscar</button>
       </div>
       <div class="mt-3">
-        <button id="advToggle" class="text-sm text-champagne flex items-center gap-2">Más filtros
-          <svg id="advChev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition:transform .3s"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div id="advFilters">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-3">
-            <select id="fBeds" class="field"><option value="">Habitaciones</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
-            <select id="fPark" class="field"><option value="">Parqueaderos</option><option>1</option><option>2</option><option>3+</option></select>
-            <select id="fPrice" class="field"><option value="">Rango de precio</option><option value="0-1000000000">Hasta $1.000M</option><option value="1000000000-2000000000">$1.000M – $2.000M</option><option value="2000000000-99999999999">Más de $2.000M</option></select>
-            <select id="fCredit" class="field"><option value="">Forma de pago</option><option>Crédito hipotecario</option><option>Contado</option><option>Leasing</option></select>
-          </div>
-        </div>
+        <button id="advToggle" class="text-sm text-champagne flex items-center gap-2">Más filtros <svg id="advChev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition:transform .3s"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="advFilters"><div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-3">
+          <select id="fBeds" class="field"><option value="">Habitaciones</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
+          <select id="fPark" class="field"><option value="">Parqueaderos</option><option>1</option><option>2</option><option>3+</option></select>
+          <select id="fPrice" class="field"><option value="">Rango de precio</option><option value="0-1000000000">Hasta $1.000M</option><option value="1000000000-2000000000">$1.000M – $2.000M</option><option value="2000000000-99999999999">Más de $2.000M</option></select>
+          <select id="fCredit" class="field"><option value="">Forma de pago</option><option>Crédito hipotecario</option><option>Contado</option><option>Leasing</option></select>
+        </div></div>
       </div>
       <div class="flex gap-2 mt-4 overflow-x-auto pb-2" id="catChips" style="scrollbar-width:none"></div>
       <p id="resultCount" class="text-sm text-ivory/50 mt-1"></p>
@@ -218,6 +218,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </header>
 
+<!-- COLECCIÓN -->
 <section id="coleccion" class="py-28 bg-carbon/30">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="mb-14 reveal"><p class="eyebrow mb-3">Portafolio</p><h2 class="serif text-4xl md:text-5xl">Propiedades <span class="text-champagne">Destacadas</span></h2></div>
@@ -226,13 +227,15 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
+<!-- ZONAS -->
 <section id="zonas" class="py-28 border-y border-champagne/10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="mb-14 reveal"><p class="eyebrow mb-3">Cobertura Valle del Cauca</p><h2 class="serif text-4xl md:text-5xl">Explora por <span class="text-champagne">zona</span></h2></div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="zoneGrid"></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4" id="zoneGrid"></div>
   </div>
 </section>
 
+<!-- PROCESO -->
 <section id="proceso" class="py-28">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="text-center max-w-2xl mx-auto mb-16 reveal">
@@ -247,6 +250,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
+<!-- EQUIPO -->
 <section id="equipo" class="py-28 bg-carbon/40 border-y border-champagne/10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-16 items-center">
     <div class="reveal">
@@ -270,7 +274,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- COLOMBIANOS EN EL EXTERIOR (centrado + hover premium) -->
+<!-- COLOMBIANOS EN EL EXTERIOR -->
 <section id="exterior" class="py-28">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-16 items-center">
     <div class="reveal text-center lg:text-left">
@@ -292,7 +296,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- LOS 3 PILARES -->
+<!-- 3 PILARES -->
 <section id="pilares" class="py-28 bg-carbon/40 border-y border-champagne/10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="text-center max-w-2xl mx-auto mb-16 reveal">
@@ -338,7 +342,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- SELLO GRUPO ALIADO -->
+<!-- SELLO -->
 <section class="py-24" style="background:linear-gradient(135deg,#3A2415,#0B0D10)">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="text-center max-w-2xl mx-auto mb-14 reveal">
@@ -356,68 +360,31 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- CALCULADORA DE CRÉDITO -->
+<!-- CALCULADORA CRÉDITO -->
 <section id="calculadora" class="py-28 bg-carbon/40 border-y border-champagne/10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
-    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <p class="eyebrow mb-3">Herramienta educativa</p>
-      <h2 class="serif text-4xl md:text-5xl mb-4">Calculadora de <span class="text-champagne">crédito hipotecario</span></h2>
-      <p class="text-ivory/60">Estimación rápida — no reemplaza el estudio real de un banco.</p>
-    </div>
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal"><p class="eyebrow mb-3">Herramienta educativa</p><h2 class="serif text-4xl md:text-5xl mb-4">Calculadora de <span class="text-champagne">crédito hipotecario</span></h2><p class="text-ivory/60">Estimación rápida — no reemplaza el estudio real de un banco.</p></div>
     <div class="grid lg:grid-cols-2 gap-8 reveal">
       <div class="glass rounded-3xl p-8">
         <h3 class="serif text-2xl mb-6">Sobre el inmueble</h3>
         <div class="space-y-4">
-          <div>
-            <label class="text-xs text-ivory/50">Valor del inmueble</label>
-            <div class="relative mt-1">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span>
-              <input id="calcValor" type="text" inputmode="numeric" value="1.000.000.000" class="field pl-8" oninput="maskMoney(this);calcCredito()"/>
-            </div>
-          </div>
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-xs text-ivory/50">Tipo de vivienda</label>
-              <span id="visBadge" class="chip bg-champagne text-obsidian border-none font-semibold text-[10px]">Por precio, sería No VIS</span>
-            </div>
-            <div class="flex gap-2">
-              <button class="calc-toggle active flex-1 py-2 rounded-xl border border-champagne/30 text-sm" data-vis="vis" onclick="setVis('vis')">VIS / VIP</button>
-              <button class="calc-toggle flex-1 py-2 rounded-xl border border-champagne/30 text-sm text-ivory/50" data-vis="no-vis" onclick="setVis('no-vis')">No VIS</button>
-            </div>
-            <p id="visNote" class="text-xs text-ivory/40 mt-1">Mínimo exigido para VIS/VIP: 20%</p>
-          </div>
+          <div><label class="text-xs text-ivory/50">Valor del inmueble</label><div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span><input id="calcValor" type="text" inputmode="numeric" value="1.000.000.000" class="field pl-8" oninput="maskMoney(this);calcCredito()"/></div></div>
+          <div><div class="flex items-center justify-between mb-1"><label class="text-xs text-ivory/50">Tipo de vivienda</label><span id="visBadge" class="chip bg-champagne text-obsidian border-none font-semibold text-[10px]">Por precio, sería No VIS</span></div>
+            <div class="flex gap-2"><button class="calc-toggle active flex-1 py-2 rounded-xl text-sm" data-vis="vis" onclick="setVis('vis')">VIS / VIP</button><button class="calc-toggle flex-1 py-2 rounded-xl text-sm text-ivory/50" data-vis="no-vis" onclick="setVis('no-vis')">No VIS</button></div>
+            <p id="visNote" class="text-xs text-ivory/40 mt-1">Mínimo exigido para VIS/VIP: 20%</p></div>
           <div class="grid grid-cols-2 gap-4">
             <div><label class="text-xs text-ivory/50">Cuota inicial (%)</label><input id="calcCuota" type="number" value="30" min="20" max="80" class="field mt-1" oninput="calcCredito()"/></div>
             <div><label class="text-xs text-ivory/50">Tasa de interés (% E.A.)</label><input id="calcTasa" type="number" value="12.5" step="0.1" class="field mt-1" oninput="calcCredito()"/></div>
           </div>
-          <div>
-            <label class="text-xs text-ivory/50">Plazo del crédito: <span id="plazoLabel" class="text-champagne">20</span> años</label>
-            <input id="calcPlazo" type="range" min="5" max="30" value="20" class="w-full mt-2" oninput="document.getElementById('plazoLabel').textContent=this.value;calcCredito()"/>
-          </div>
-          <div>
-            <label class="text-xs text-ivory/50">Tipo de ingresos</label>
-            <div class="flex gap-2 mt-1">
-              <button class="calc-toggle active flex-1 py-2 rounded-xl border border-champagne/30 text-sm" data-ing="emp" onclick="setIng('emp')">Empleado</button>
-              <button class="calc-toggle flex-1 py-2 rounded-xl border border-champagne/30 text-sm text-ivory/50" data-ing="ind" onclick="setIng('ind')">Independiente</button>
-            </div>
-          </div>
-          <div>
-            <label class="text-xs text-ivory/50">Ingreso mensual</label>
-            <div class="relative mt-1">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span>
-              <input id="calcIngreso" type="text" inputmode="numeric" placeholder="¿Cuánto es tu ingreso mensual?" class="field pl-8" oninput="maskMoney(this);calcCredito()"/>
-            </div>
-            <p id="indNote" class="text-xs text-ivory/40 mt-1 hidden">Como independiente, algunos bancos evalúan un porcentaje del ingreso declarado (ej. 70-80%) por su variabilidad — usa un valor conservador.</p>
-          </div>
+          <div><label class="text-xs text-ivory/50">Plazo del crédito: <span id="plazoLabel" class="text-champagne">20</span> años</label><input id="calcPlazo" type="range" min="5" max="30" value="20" class="mt-3" oninput="document.getElementById('plazoLabel').textContent=this.value;calcCredito()"/></div>
+          <div><label class="text-xs text-ivory/50">Tipo de ingresos</label><div class="flex gap-2 mt-1"><button class="calc-toggle active flex-1 py-2 rounded-xl text-sm" data-ing="emp" onclick="setIng('emp')">Empleado</button><button class="calc-toggle flex-1 py-2 rounded-xl text-sm text-ivory/50" data-ing="ind" onclick="setIng('ind')">Independiente</button></div></div>
+          <div><label class="text-xs text-ivory/50">Ingreso mensual</label><div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span><input id="calcIngreso" type="text" inputmode="numeric" placeholder="¿Cuánto es tu ingreso mensual?" class="field pl-8" oninput="maskMoney(this);calcCredito()"/></div><p id="indNote" class="text-xs text-ivory/40 mt-1 hidden">Como independiente, algunos bancos evalúan un porcentaje del ingreso declarado (ej. 70-80%) por su variabilidad — usa un valor conservador.</p></div>
           <p class="text-xs text-ivory/40">Referencia 2026: ~12-13% E.A. para VIS, ~13-15% E.A. para No VIS. Varía por banco.</p>
         </div>
       </div>
       <div class="glass rounded-3xl p-8">
         <h3 class="serif text-2xl mb-6">Resultado estimado</h3>
-        <div class="bg-champagne/10 rounded-2xl p-6 mb-6 text-center">
-          <p class="text-xs text-ivory/50 mb-2">Cuota mensual estimada</p>
-          <p id="calcCuotaMes" class="serif text-4xl text-champagne">—</p>
-        </div>
+        <div class="bg-champagne/10 rounded-2xl p-6 mb-6 text-center"><p class="text-xs text-ivory/50 mb-2">Cuota mensual estimada</p><p id="calcCuotaMes" class="serif text-4xl text-champagne">—</p></div>
         <div class="grid grid-cols-2 gap-4 mb-4">
           <div><p class="text-xs text-ivory/50">Monto a financiar</p><p id="calcMonto" class="serif text-xl text-champagne">—</p></div>
           <div><p class="text-xs text-ivory/50">Cuota inicial</p><p id="calcInicial" class="serif text-xl text-champagne">—</p></div>
@@ -425,10 +392,7 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
           <div><p class="text-xs text-ivory/50">Ingreso mínimo requerido</p><p id="calcIngresoMin" class="serif text-xl text-champagne">—</p></div>
         </div>
         <div id="calcAlert" class="alert-amber mb-4 hidden"></div>
-        <div class="border-t border-champagne/10 pt-4 mb-6">
-          <p class="text-xs text-ivory/50 mb-2">Documentos que necesitarás:</p>
-          <ul id="calcDocs" class="text-sm text-ivory/70 space-y-1"></ul>
-        </div>
+        <div class="border-t border-champagne/10 pt-4 mb-6"><p class="text-xs text-ivory/50 mb-2">Documentos que necesitarás:</p><ul id="calcDocs" class="text-sm text-ivory/70 space-y-1"></ul></div>
         <button onclick="wa('Crédito hipotecario')" class="btn-gold w-full rounded-xl py-4 text-sm">Hablar con un asesor sobre mi crédito</button>
         <p class="text-xs text-ivory/40 mt-3">Estimación educativa, no un estudio de crédito real. Tasas y topes aplican para Cali 2026 (SMMLV $1.750.905) y pueden cambiar.</p>
       </div>
@@ -436,60 +400,27 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- CALCULADORA DE GASTOS -->
+<!-- CALCULADORA GASTOS -->
 <section id="gastos" class="py-28">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
-    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <p class="eyebrow mb-3">Transparencia total</p>
-      <h2 class="serif text-4xl md:text-5xl mb-4">Gastos notariales de una <span class="text-champagne">compraventa</span></h2>
-      <p class="text-ivory/60">Estima cuánto pagarías por escrituración y registro al comprar en Cali, con o sin hipoteca.</p>
-    </div>
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal"><p class="eyebrow mb-3">Transparencia total</p><h2 class="serif text-4xl md:text-5xl mb-4">Gastos notariales de una <span class="text-champagne">compraventa</span></h2><p class="text-ivory/60">Estima cuánto pagarías por escrituración y registro al comprar en Cali, con o sin hipoteca.</p></div>
     <div class="grid lg:grid-cols-2 gap-8 reveal">
       <div class="glass rounded-3xl p-8">
         <h3 class="serif text-2xl mb-6">Sobre el inmueble</h3>
         <div class="space-y-4">
-          <div>
-            <label class="text-xs text-ivory/50">Valor de compra</label>
-            <div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span>
-            <input id="gastoValor" type="text" inputmode="numeric" value="1.000.000.000" class="field pl-8" oninput="maskMoney(this);calcGastos()"/></div>
-          </div>
-          <div>
-            <label class="text-xs text-ivory/50">Avalúo catastral (opcional)</label>
-            <div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span>
-            <input id="gastoAvaluo" type="text" inputmode="numeric" placeholder="Si lo conoces" class="field pl-8" oninput="maskMoney(this);calcGastos()"/></div>
-            <p class="text-xs text-ivory/40 mt-1">Si el avalúo es mayor que el precio, los impuestos y derechos se liquidan sobre el avalúo.</p>
-          </div>
-          <div>
-            <label class="text-xs text-ivory/50 block mb-2">Con hipoteca</label>
-            <div class="ck-box" id="boxHip">
-              <label class="flex items-center gap-3 cursor-pointer">
-                <input id="gastoHipoteca" type="checkbox" class="ck" onchange="toggleBox('boxHip',this.checked);calcGastos()"/>
-                <span><span class="font-semibold text-sm">Compro con crédito hipotecario</span><br/><span class="text-xs text-ivory/50">Suma los costos de constituir la hipoteca.</span></span>
-              </label>
-            </div>
-          </div>
-          <div id="gastoCreditoBox" class="hidden">
-            <label class="text-xs text-ivory/50">Valor del crédito</label>
-            <div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span>
-            <input id="gastoCredito" type="text" inputmode="numeric" class="field pl-8" oninput="maskMoney(this);calcGastos()"/></div>
-            <p class="text-xs text-ivory/40 mt-1" id="credDef">Por defecto 70% del valor</p>
-          </div>
-          <div>
-            <label class="text-xs text-ivory/50 block mb-2">Gravámenes comunes</label>
-            <div class="space-y-2">
-              <div class="ck-box" id="boxAfect"><label class="flex items-center gap-3 cursor-pointer"><input id="gastoAfect" type="checkbox" class="ck" onchange="toggleBox('boxAfect',this.checked);calcGastos()"/><span><span class="font-semibold text-sm">Afectación a vivienda familiar</span><br/><span class="text-xs text-ivory/50">Protege la vivienda de quienes viven en ella, si hay familia.</span></span></label></div>
-              <div class="ck-box" id="boxPatrim"><label class="flex items-center gap-3 cursor-pointer"><input id="gastoPatrim" type="checkbox" class="ck" onchange="toggleBox('boxPatrim',this.checked);calcGastos()"/><span><span class="font-semibold text-sm">Patrimonio de familia inembargable</span><br/><span class="text-xs text-ivory/50">Protege la vivienda de embargos de terceros.</span></span></label></div>
-            </div>
-          </div>
+          <div><label class="text-xs text-ivory/50">Valor de compra</label><div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span><input id="gastoValor" type="text" inputmode="numeric" value="1.000.000.000" class="field pl-8" oninput="maskMoney(this);calcGastos()"/></div></div>
+          <div><label class="text-xs text-ivory/50">Avalúo catastral (opcional)</label><div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span><input id="gastoAvaluo" type="text" inputmode="numeric" placeholder="Si lo conoces" class="field pl-8" oninput="maskMoney(this);calcGastos()"/></div><p class="text-xs text-ivory/40 mt-1">Si el avalúo es mayor que el precio, los impuestos y derechos se liquidan sobre el avalúo.</p></div>
+          <div><label class="text-xs text-ivory/50 block mb-2">Con hipoteca</label><div class="ck-box" id="boxHip"><label class="flex items-center gap-3 cursor-pointer"><input id="gastoHipoteca" type="checkbox" class="ck" onchange="toggleBox('boxHip',this.checked);calcGastos()"/><span><span class="font-semibold text-sm">Compro con crédito hipotecario</span><br/><span class="text-xs text-ivory/50">Suma los costos de constituir la hipoteca.</span></span></label></div></div>
+          <div id="gastoCreditoBox" class="hidden"><label class="text-xs text-ivory/50">Valor del crédito</label><div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-champagne">$</span><input id="gastoCredito" type="text" inputmode="numeric" class="field pl-8" oninput="maskMoney(this);calcGastos()"/></div><p class="text-xs text-ivory/40 mt-1">Por defecto 70% del valor</p></div>
+          <div><label class="text-xs text-ivory/50 block mb-2">Gravámenes comunes</label><div class="space-y-2">
+            <div class="ck-box" id="boxAfect"><label class="flex items-center gap-3 cursor-pointer"><input id="gastoAfect" type="checkbox" class="ck" onchange="toggleBox('boxAfect',this.checked);calcGastos()"/><span><span class="font-semibold text-sm">Afectación a vivienda familiar</span><br/><span class="text-xs text-ivory/50">Protege la vivienda de quienes viven en ella, si hay familia.</span></span></label></div>
+            <div class="ck-box" id="boxPatrim"><label class="flex items-center gap-3 cursor-pointer"><input id="gastoPatrim" type="checkbox" class="ck" onchange="toggleBox('boxPatrim',this.checked);calcGastos()"/><span><span class="font-semibold text-sm">Patrimonio de familia inembargable</span><br/><span class="text-xs text-ivory/50">Protege la vivienda de embargos de terceros.</span></span></label></div>
+          </div></div>
         </div>
       </div>
       <div class="glass rounded-3xl p-8">
         <h3 class="serif text-2xl mb-6">Gastos estimados del comprador</h3>
-        <div class="bg-champagne/10 rounded-2xl p-6 mb-6 text-center">
-          <p class="text-xs text-ivory/50 mb-2">Total estimado</p>
-          <p id="gastoTotal" class="serif text-4xl text-champagne">—</p>
-          <p id="gastoPct" class="text-xs text-ivory/50 mt-1">—% del valor del inmueble</p>
-        </div>
+        <div class="bg-champagne/10 rounded-2xl p-6 mb-6 text-center"><p class="text-xs text-ivory/50 mb-2">Total estimado</p><p id="gastoTotal" class="serif text-4xl text-champagne">—</p><p id="gastoPct" class="text-xs text-ivory/50 mt-1">—% del valor del inmueble</p></div>
         <div class="space-y-5">
           <div><p class="eyebrow mb-2">Compraventa</p><div class="space-y-2 text-sm" id="gComp"></div></div>
           <div id="gastoHipBox" class="hidden"><p class="eyebrow mb-2">Hipoteca</p><div class="space-y-2 text-sm" id="gHip"></div></div>
@@ -507,36 +438,42 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </section>
 
-<!-- REGISTRA TU PROPIEDAD -->
+<!-- FORMULARIO REGISTRO -->
 <section id="consigna" class="py-28 bg-carbon/30">
   <div class="max-w-3xl mx-auto px-6 md:px-10 text-center">
     <p class="eyebrow mb-4 reveal">Vender con Nosotros</p>
     <h2 class="serif text-4xl md:text-5xl mb-4 reveal">Registra tu propiedad que quieres vender con <span class="text-champagne">discreción</span></h2>
     <p class="text-ivory/60 mb-12 reveal">Valoración comercial confidencial. Cuéntanos qué tienes y te contactamos en menos de 24 horas.</p>
-    <div class="glass rounded-3xl p-8 md:p-12 text-left reveal">
+    <form id="regForm" action="https://formsubmit.co/dircomercialgrupoaliado@gmail.com" method="POST" enctype="multipart/form-data" class="glass rounded-3xl p-8 md:p-12 text-left reveal">
+      <input type="hidden" name="_subject" value="🏡 Nueva propiedad registrada - Grupo Aliado"/>
+      <input type="hidden" name="_captcha" value="false"/>
+      <input type="hidden" name="_template" value="table"/>
+      <input type="hidden" name="_next" id="regNext" value="https://grupo-aliado-delta.vercel.app/"/>
+      <input type="text" name="_honey" style="display:none"/>
       <div class="grid md:grid-cols-2 gap-4">
-        <div><label class="text-xs text-ivory/50">Nombre</label><input id="rName" class="field mt-1" placeholder="¿Cómo te llamas?"/></div>
-        <div><label class="text-xs text-ivory/50">WhatsApp</label><input id="rPhone" class="field mt-1" placeholder="Ej: 3001234567"/></div>
-        <div><label class="text-xs text-ivory/50">Tipo de inmueble</label><select id="rType" class="field mt-1"><option>Casa</option><option>Apartamento</option><option>Penthouse</option><option>Lote</option><option>Finca</option><option>Local / Oficina</option></select></div>
-        <div><label class="text-xs text-ivory/50">Ciudad / Barrio</label><input id="rSector" class="field mt-1" placeholder="Ej: La Morada, Jamundí"/></div>
-        <div><label class="text-xs text-ivory/50">Área construida (m²)</label><input id="rArea" type="number" class="field mt-1" placeholder="Ej: 268"/></div>
-        <div><label class="text-xs text-ivory/50">Precio estimado (opcional)</label><input id="rPrice" type="text" inputmode="numeric" class="field mt-1" placeholder="Ej: 1.300.000.000" oninput="maskMoney(this)"/></div>
+        <div><label class="text-xs text-ivory/50">Nombre</label><input id="rName" name="Nombre" class="field mt-1" placeholder="¿Cómo te llamas?"/></div>
+        <div><label class="text-xs text-ivory/50">WhatsApp</label><input id="rPhone" name="WhatsApp" class="field mt-1" placeholder="Ej: 3001234567"/></div>
+        <div><label class="text-xs text-ivory/50">Tipo de inmueble</label><select id="rType" name="Tipo" class="field mt-1"><option>Casa</option><option>Apartamento</option><option>Penthouse</option><option>Lote</option><option>Finca</option><option>Local / Oficina</option></select></div>
+        <div><label class="text-xs text-ivory/50">Ciudad / Barrio</label><input id="rSector" name="Ubicacion" class="field mt-1" placeholder="Ej: La Morada, Jamundí"/></div>
+        <div><label class="text-xs text-ivory/50">Área construida (m²)</label><input id="rArea" name="Area" type="number" class="field mt-1" placeholder="Ej: 268"/></div>
+        <div><label class="text-xs text-ivory/50">Precio estimado (opcional)</label><input id="rPrice" name="Precio" type="text" inputmode="numeric" class="field mt-1" placeholder="Ej: 1.300.000.000" oninput="maskMoney(this)"/></div>
       </div>
       <div class="mt-4">
         <label class="text-xs text-ivory/50">Fotos de la propiedad (hasta 5)</label>
         <div class="dropzone mt-1" id="dropzone">
           <svg class="w-10 h-10 mx-auto text-champagne mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <p class="text-sm text-ivory/60">Arrastra tus fotos aquí o haz clic para seleccionar</p>
-          <input type="file" id="rPhotos" accept="image/*" multiple class="hidden"/>
+          <input type="file" id="rPhotos" name="fotos" accept="image/*" multiple class="hidden"/>
         </div>
         <div id="thumbs" class="flex flex-wrap gap-2 mt-3"></div>
       </div>
-      <button id="sendReg" class="btn-gold rounded-full px-8 py-4 text-sm w-full md:w-auto mt-6">Enviar solicitud por WhatsApp</button>
-      <p class="text-xs text-ivory/40 mt-3">Tus fotos se envían al correo de Grupo Aliado y se abre WhatsApp con tus datos listos para confirmar.</p>
-    </div>
+      <button type="submit" id="sendReg" class="btn-gold rounded-full px-8 py-4 text-sm w-full md:w-auto mt-6">Enviar solicitud por WhatsApp</button>
+      <p class="text-xs text-ivory/40 mt-3">Tus fotos y datos llegan al correo de Grupo Aliado y te llevamos directo a WhatsApp para confirmar.</p>
+    </form>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer class="border-t border-champagne/10 pt-20 pb-10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
     <div class="hairline mb-16"></div>
@@ -555,10 +492,12 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
   </div>
 </footer>
 
+<!-- MODAL / LIGHTBOX / TOAST -->
 <div id="modal" class="fixed inset-0 z-50 hidden"><div class="absolute inset-0 bg-obsidian/90 backdrop-blur-sm" onclick="closeModal()"></div><div class="relative max-w-5xl mx-auto my-8 md:my-12 max-h-[92vh] overflow-y-auto bg-carbon border border-champagne/15 rounded-3xl"><button onclick="closeModal()" class="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-obsidian/70 border border-champagne/30 text-champagne flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div id="modalBody"></div></div></div>
 <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-obsidian/95 p-6"><button onclick="closeLB()" class="absolute top-6 right-8 text-champagne hover:opacity-70"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><button onclick="lbPrev()" class="absolute left-6 text-champagne hover:opacity-70"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button><img id="lbImg" class="max-h-[85vh] max-w-full rounded-xl object-contain"/><button onclick="lbNext()" class="absolute right-6 text-champagne hover:opacity-70"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button></div>
 <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[70] bg-champagne text-obsidian px-6 py-3 rounded-full text-sm font-semibold opacity-0 transition-all duration-500 translate-y-4"></div>
 
+<!-- BOTONES FLOTANTES -->
 <div class="fixed bottom-8 right-6 md:right-10 z-40 flex flex-col gap-4">
   <a href="https://instagram.com/grupoaliadoinmobiliaria" target="_blank" class="float-btn" style="background:linear-gradient(120deg,#C5A059,#E4C88C)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
   <div class="relative">
@@ -571,10 +510,12 @@ tailwind.config={theme:{extend:{colors:{obsidian:'#0B0D10',carbon:'#14181F',cham
 const RATE=4050, WA="573016592388";
 const SMMLV=1750905, LIM_VIS=150*SMMLV, LIM_VIP=200*SMMLV;
 
+/* Helpers */
 function maskMoney(el){let v=el.value.replace(/\D/g,'');el.value=v?Number(v).toLocaleString('es-CO'):'';}
 function num(el){return Number((el.value||'').replace(/\D/g,''))||0;}
 function money(n){return '$'+new Intl.NumberFormat('es-CO').format(Math.round(n));}
 
+/* PROPIEDADES */
 const PROPERTIES=[
  {id:1,code:"GA-001",title:"Casa Campestre de Lujo – Ribera de Las Mercedes",type:"Casa Campestre",sector:"Ribera de Las Mercedes, Jamundí",zone:"jamundi",finalidad:"venta",priceCOP:2000000000,area:432,lote:1523,beds:5,baths:5,park:4,admin:0,predial:0,estrato:5,tags:["Exclusiva","Nueva en Portafolio"],yt:"7IcCuciGiIs",
   imgs:["assets/fotos/casa1_01.jpg","assets/fotos/casa1_02.jpg","assets/fotos/casa1_03.jpg","assets/fotos/casa1_04.jpg","assets/fotos/casa1_05.jpg"],
@@ -593,10 +534,12 @@ const FLOWS={
  vender:[{t:"Valoración confidencial",d:"Analizamos el mercado y estimamos el precio real de tu inmueble."},{t:"Estrategia de comercialización",d:"Definimos fotos, video y canales para posicionar tu propiedad."},{t:"Publicación y difusión",d:"Lanzamos tu inmueble a nuestra red de compradores calificados."},{t:"Visitas y filtrado",d:"Coordinamos y filtramos visitantes para tu comodidad y seguridad."},{t:"Negociación",d:"Defendemos tu interés en cada contraoferta."},{t:"Promesa y escrituración",d:"Cerramos el negocio con toda la documentación legal al día."}]
 };
 
+/* Moneda */
 let currency='COP';
 function price(cop){return currency==='COP'?money(cop):'$'+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(cop/RATE);}
 document.querySelectorAll('.cur-btn').forEach(b=>b.addEventListener('click',()=>{currency=b.dataset.cur;document.querySelectorAll('.cur-btn').forEach(x=>{x.classList.remove('bg-champagne','text-obsidian','font-semibold');x.classList.add('text-ivory/70')});b.classList.add('bg-champagne','text-obsidian','font-semibold');b.classList.remove('text-ivory/70');renderGrid();}));
 
+/* Búsqueda */
 let mode='venta';
 const sectors=[...new Set(PROPERTIES.map(p=>p.sector))];
 document.getElementById('fSector').innerHTML='<option value="">Zona / Ciudad</option>'+sectors.map(s=>`<option>${s}</option>`).join('');
@@ -618,6 +561,7 @@ let flow='comprar';
 function renderTimeline(){document.getElementById('timeline').innerHTML=FLOWS[flow].map(s=>`<div class="tl-step reveal in"><h4 class="serif text-xl mb-2">${s.t}</h4><p class="text-sm text-ivory/60">${s.d}</p></div>`).join('');}
 document.querySelectorAll('.tab-btn[data-flow]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn[data-flow]').forEach(x=>x.classList.remove('active'));b.classList.add('active');flow=b.dataset.flow;renderTimeline();}));
 
+/* Modal */
 let currentId=null,lbIndex=0,lbImages=[];
 function openModal(id){const p=PROPERTIES.find(x=>x.id===id);if(!p)return;currentId=id;lbImages=p.imgs;const total=p.priceCOP;const m2=total&&p.area?Math.round(total/p.area):0;document.getElementById('modalBody').innerHTML=`<div class="relative">${p.yt?`<div class="w-full h-72 md:h-96"><iframe src="https://www.youtube.com/embed/${p.yt}?rel=0&modestbranding=1" class="w-full h-full" style="border:0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:`<img src="${p.imgs[0]}" class="w-full h-72 md:h-96 object-cover"/>`}<span class="absolute bottom-4 left-4 chip bg-obsidian/80 text-champagne">Recorrido en video</span></div><div class="p-8 md:p-12"><div class="flex flex-wrap gap-2 mb-4">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip text-champagne/70">${p.code}</span><span class="chip text-champagne/70">Estrato ${p.estrato}</span></div><h2 class="serif text-4xl mb-2">${p.title}</h2><p class="text-ivory/60 mb-8">${p.sector}</p><div class="mosaic mb-8">${p.imgs.slice(0,5).map((im,i)=>`<img src="${im}" onclick="openLB(${i})" loading="lazy" alt="" onerror="this.outerHTML='<div class=\\'ph\\'>Foto ${i+1}</div>'"/>`).join('')}</div><div class="grid md:grid-cols-4 gap-4 mb-10"><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Valor de venta</p><p class="serif text-2xl val">${total?price(total):'A definir'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Precio / m²</p><p class="serif text-2xl val">${m2?price(m2):'—'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Administración</p><p class="serif text-2xl val">${p.admin?price(p.admin):'—'}</p></div><div class="spec-card rounded-xl p-5"><p class="eyebrow mb-1">Predial anual</p><p class="serif text-2xl val">${p.predial?price(p.predial):'—'}</p></div></div><div class="grid lg:grid-cols-[1.5fr_1fr] gap-10"><div><p class="eyebrow mb-3">La residencia</p><p class="text-ivory/80 leading-relaxed mb-6">${p.story}</p><div class="flex flex-wrap gap-2 mb-8">${p.features.map(f=>`<span class="feature">${f}</span>`).join('')}</div><div class="grid grid-cols-3 md:grid-cols-6 gap-3 text-center border-t border-champagne/10 pt-6"><div><p class="serif text-xl text-champagne">${p.beds}</p><p class="text-[11px] text-ivory/50">HAB</p></div><div><p class="serif text-xl text-champagne">${p.baths}</p><p class="text-[11px] text-ivory/50">BAÑOS</p></div><div><p class="serif text-xl text-champagne">${p.park}</p><p class="text-[11px] text-ivory/50">PARQ</p></div><div><p class="serif text-xl text-champagne">${p.area}</p><p class="text-[11px] text-ivory/50">M² CONST</p></div><div><p class="serif text-xl text-champagne">${p.lote}</p><p class="text-[11px] text-ivory/50">M² LOTE</p></div><div><p class="serif text-xl text-champagne">${p.estrato}</p><p class="text-[11px] text-ivory/50">ESTRATO</p></div></div></div><div><div class="glass rounded-2xl p-6 mb-6"><p class="eyebrow mb-4">Simulador de crédito</p><label class="text-xs text-ivory/50">Cuota inicial (%)</label><input id="mDown" type="number" value="30" min="10" max="80" class="field mb-3" oninput="calc(${total})"/><label class="text-xs text-ivory/50">Plazo (años)</label><input id="mYears" type="number" value="20" min="5" max="30" class="field mb-3" oninput="calc(${total})"/><label class="text-xs text-ivory/50">Tasa anual (%)</label><input id="mRate" type="number" value="13" step="0.1" class="field mb-4" oninput="calc(${total})"/><div class="hairline my-4"></div><p class="text-xs text-ivory/50">Cuota mensual estimada</p><p id="mOut" class="serif text-2xl text-champagne">—</p></div><p class="text-xs text-ivory/50 mb-2">¿Cuándo quieres visitarlo?</p><div class="flex gap-2 mb-4"><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: visita HOY')">Hoy</button><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: visita MAÑANA')">Mañana</button><button class="chip hover:bg-champagne hover:text-obsidian transition" onclick="toast('Solicitud enviada: fin de semana')">Fin de semana</button></div><button onclick="wa('${p.title}')" class="btn-gold w-full rounded-xl py-4 text-sm mb-3">Quiero conocer este inmueble</button><button onclick="shareProp('${p.title}','${p.code}')" class="w-full border border-champagne/30 rounded-xl py-4 text-sm hover:bg-champagne/10 transition mb-3">Compartir</button><button onclick="toast('Solicitud de visita privada enviada')" class="w-full border border-champagne/30 rounded-xl py-4 text-sm hover:bg-champagne/10 transition">Agendar visita privada</button></div></div></div>`;document.getElementById('modal').classList.remove('hidden');document.body.style.overflow='hidden';calc(total);}
 function closeModal(){document.getElementById('modal').classList.add('hidden');document.body.style.overflow='';currentId=null;}
@@ -632,6 +576,7 @@ function lbPrev(){lbIndex=(lbIndex-1+lbImages.length)%lbImages.length;document.g
 function lbNext(){lbIndex=(lbIndex+1)%lbImages.length;document.getElementById('lbImg').src=lbImages[lbIndex];}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLB();}});
 
+/* Calculadora crédito */
 let visType='vis',ingType='emp';
 function setVis(v){visType=v;document.querySelectorAll('[data-vis]').forEach(b=>{b.classList.toggle('active',b.dataset.vis===v);b.classList.toggle('text-ivory/50',b.dataset.vis!==v);});document.getElementById('visNote').textContent=v==='vis'?'Mínimo exigido para VIS/VIP: 20%':'Mínimo exigido para No VIS: 30%';document.getElementById('calcCuota').min=v==='vis'?20:30;if(+document.getElementById('calcCuota').value<(v==='vis'?20:30))document.getElementById('calcCuota').value=v==='vis'?20:30;document.getElementById('calcTasa').value=v==='vis'?12.5:14;calcCredito();}
 function setIng(i){ingType=i;document.querySelectorAll('[data-ing]').forEach(b=>{b.classList.toggle('active',b.dataset.ing===i);b.classList.toggle('text-ivory/50',b.dataset.ing!==i);});document.getElementById('indNote').classList.toggle('hidden',i!=='ind');calcCredito();}
@@ -646,6 +591,7 @@ function calcCredito(){autoVis();const v=num(document.getElementById('calcValor'
   const docs=ingType==='emp'?['Cédula de ciudadanía (ampliada al 150%)','Certificación laboral reciente (cargo, salario, antigüedad)','Últimos 3 desprendibles de pago','Declaración de renta del último año (o carta de no declarante)']:['Cédula de ciudadanía','RUT vigente','Declaración de renta de los últimos 2 años','Certificado de ingresos de contador público','Extractos bancarios de los últimos 6-12 meses'];
   document.getElementById('calcDocs').innerHTML=docs.map(d=>`<li>• ${d}</li>`).join('');}
 
+/* Calculadora gastos */
 function toggleBox(id,on){document.getElementById(id).classList.toggle('on',on);}
 function derRegistro(base){const tr=[[100e6,.005],[300e6,.007],[700e6,.0119],[1000e6,.02978],[Infinity,.032]];let prev=0,tot=0;for(const[cap,r]of tr){const seg=Math.min(base,cap)-prev;if(seg>0)tot+=seg*r;prev=cap;if(base<=cap)break;}return tot;}
 function calcGastos(){const v=num(document.getElementById('gastoValor'));const a=num(document.getElementById('gastoAvaluo'));const base=Math.max(v,a);const hip=document.getElementById('gastoHipoteca').checked;const credBox=document.getElementById('gastoCredito');if(!credBox.value)credBox.value=Math.round(v*0.7).toLocaleString('es-CO');const cred=num(credBox);const afect=document.getElementById('gastoAfect').checked;const patrim=document.getElementById('gastoPatrim').checked;
@@ -659,6 +605,7 @@ function calcGastos(){const v=num(document.getElementById('gastoValor'));const a
   document.getElementById('gOtros').innerHTML=`<div class="flex justify-between"><span class="text-ivory/70">Copias y certificado de tradición</span><span class="text-champagne">${money(copias)}</span></div>`;
   document.getElementById('gastoTotal').textContent=money(total);document.getElementById('gastoPct').textContent=v?((total/v)*100).toFixed(1)+'% del valor del inmueble':'—';}
 
+/* Formulario registro (submit nativo multipart + redirección a WhatsApp) */
 const dz=document.getElementById('dropzone'),fileInput=document.getElementById('rPhotos'),thumbs=document.getElementById('thumbs');
 dz.addEventListener('click',()=>fileInput.click());
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
@@ -666,19 +613,26 @@ dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');fileInput.files=e.dataTransfer.files;showThumbs();});
 fileInput.addEventListener('change',showThumbs);
 function showThumbs(){thumbs.innerHTML='';[...fileInput.files].slice(0,5).forEach(f=>{const r=new FileReader();r.onload=e=>{const img=document.createElement('img');img.src=e.target.result;img.className='thumb';thumbs.appendChild(img);};r.readAsDataURL(f);});}
-document.getElementById('sendReg').addEventListener('click',async()=>{const n=document.getElementById('rName').value,p=document.getElementById('rPhone').value,t=document.getElementById('rType').value,s=document.getElementById('rSector').value,ar=document.getElementById('rArea').value,pr=document.getElementById('rPrice').value;if(!n||!p)return toast('Completa nombre y WhatsApp');
-  const fd=new FormData();fd.append('nombre',n);fd.append('whatsapp',p);fd.append('tipo',t);fd.append('ubicacion',s);fd.append('area',ar);fd.append('precio',pr);[...fileInput.files].slice(0,5).forEach((f,i)=>fd.append('foto_'+(i+1),f));
-  try{await fetch('https://formsubmit.co/ajax/dircomercialgrupoaliado@gmail.com',{method:'POST',body:fd});}catch(e){}
-  const msg=encodeURIComponent(`Hola Grupo Aliado. Quiero registrar mi propiedad:\n\nNombre: ${n}\nWhatsApp: ${p}\nTipo: ${t}\nUbicación: ${s}\nÁrea: ${ar} m²\nPrecio: ${pr}\nFotos: enviadas por correo ✓`);
-  window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');});
+document.getElementById('regForm').addEventListener('submit',function(e){
+  const n=document.getElementById('rName').value.trim();
+  const p=document.getElementById('rPhone').value.trim();
+  if(!n||!p){e.preventDefault();return toast('Completa nombre y WhatsApp');}
+  const t=document.getElementById('rType').value;
+  const s=document.getElementById('rSector').value;
+  const ar=document.getElementById('rArea').value;
+  const pr=document.getElementById('rPrice').value;
+  const msg=`Hola Grupo Aliado. Quiero registrar mi propiedad:\n\nNombre: ${n}\nWhatsApp: ${p}\nTipo: ${t}\nUbicación: ${s}\nÁrea: ${ar} m²\nPrecio: ${pr}`;
+  document.getElementById('regNext').value='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  toast('Enviando fotos al correo y abriendo WhatsApp…');
+});
 
+/* Global */
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 let tT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.remove('opacity-0','translate-y-4');clearTimeout(tT);tT=setTimeout(()=>t.classList.add('opacity-0','translate-y-4'),2800);}
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('menuBackdrop').classList.toggle('open');document.querySelector('.hamburger').classList.toggle('active');}
 window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preload').classList.add('fade');},2200);});
 setTimeout(()=>{const tip=document.getElementById('floatTip');tip.classList.add('show');setTimeout(()=>tip.classList.remove('show'),5000);},6000);
-
 (function(){const m=location.search.match(/prop=([\w-]+)/);if(m){const p=PROPERTIES.find(x=>x.code===m[1]);if(p){document.title=p.title+' | Grupo Aliado';document.getElementById('ogImage').setAttribute('content',p.imgs[0]);}}})();
 
 renderGrid();renderZones();renderTimeline();calcCredito();calcGastos();
